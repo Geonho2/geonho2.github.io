@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Geonho Kim | Chung-Ang University</title>
+<meta name="author" content="Geonho Kim">
+<meta name="description" content="I am an undergraduate researcher at the Spatial Intelligence Lab, Chung-Ang University. My research focuses on 3D vision and efficient neural rendering.">
+<meta name="keywords" content="Geonho Kim, 김건호, Chung-Ang University, Computer Vision, 3D Vision, Gaussian Splatting, Neural Rendering, Spatial Intelligence Lab">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Geonho Kim | Chung-Ang University">
+<meta property="og:description" content="Undergraduate researcher at the Spatial Intelligence Lab, Chung-Ang University. 3D vision and efficient neural rendering.">
+<meta property="og:url" content="https://geonho2.github.io/">
+<meta property="og:image" content="https://geonho2.github.io/images/profile_photo.jpg">
+
+<link rel="icon" href="images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --link: #1772d0;
+    --link-hover: #f09228;
+    --rule: #e4e4e4;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 24px;
+    font-family: 'Lato', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 60px 0 80px;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration: none;
+  }
+  a:hover { color: var(--link-hover); }
+  a:focus-visible {
+    outline: 2px solid var(--link-hover);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Header ---------- */
+
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+  }
+
+  .intro-text { flex: 1; min-width: 0; }
+
+  h1 {
+    font-size: 34px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    margin: 0 0 16px;
+  }
+
+  .intro p { margin: 0 0 16px; }
+
+  .photo {
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .links {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .links span { margin: 0 6px; }
+
+  /* ---------- Sections ---------- */
+
+  h2 {
+    font-size: 21px;
+    font-weight: 400;
+    margin: 46px 0 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ---------- News ---------- */
+
+  .news {
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 8px;
+    margin-top: 18px;
+  }
+
+  .news-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+
+  .news-date {
+    flex-shrink: 0;
+    width: 78px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* ---------- Publications ---------- */
+
+  .pub {
+    display: flex;
+    gap: 26px;
+    align-items: center;
+    margin-top: 26px;
+  }
+
+  .pub-thumb {
+    width: 190px;
+    flex-shrink: 0;
+  }
+  .pub-thumb img {
+    width: 100%;
+    display: block;
+    border-radius: 3px;
+  }
+
+  .pub-title {
+    font-size: 17px;
+    margin-bottom: 2px;
+  }
+
+  .pub-authors,
+  .pub-venue,
+  .pub-links {
+    font-size: 15px;
+  }
+
+  .pub-venue { color: var(--muted); font-style: italic; }
+
+  .me { font-weight: 700; }
+
+  .pub-note {
+    font-size: 15px;
+    margin-top: 4px;
+  }
+
+  /* ---------- Entries (education / experience) ---------- */
+
+  .entry { margin-top: 22px; }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .entry-org { font-weight: 700; }
+  .entry-when { font-size: 15px; color: var(--muted); white-space: nowrap; }
+  .entry-role { font-size: 15px; }
+
+  .entry ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+    font-size: 15px;
+  }
+  .entry li { margin-bottom: 3px; }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ---------- Mobile ---------- */
+
+  @media (max-width: 640px) {
+    .page { padding: 40px 0 60px; }
+    .intro {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .photo { width: 140px; height: 140px; }
+    h1 { font-size: 28px; }
+    .pub { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .pub-thumb { width: 100%; max-width: 320px; }
+    .entry-head { flex-direction: column; }
+  }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <!-- ===== Header ===== -->
+  <section class="intro">
+    <div class="intro-text">
+      <h1>Geonho Kim</h1>
+      <p>
+        Hello! I am an undergraduate researcher at the
+        <a href="https://sites.google.com/view/spatial-intelligence-lab">Spatial Intelligence Lab</a>
+        at <a href="https://neweng.cau.ac.kr/">Chung-Ang University</a>,
+        advised by Prof. Jongmin Lee.
+      </p>
+      <p>
+        My research focuses on 3D vision and efficient neural rendering, with a particular
+        interest in making Gaussian Splatting faster and lighter without giving up quality.
+      </p>
+      <p class="links">
+        <a href="mailto:joelkimgh@cau.ac.kr">Email</a> <span>/</span>
+        <a href="files/cv_geonhokim.pdf">CV</a> <span>/</span>
+        <a href="https://github.com/Geonho2">GitHub</a> <span>/</span>
+        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN">LinkedIn</a> <span>/</span>
+        <a href="https://YOUR-BLOG-URL">Blog</a>
+      </p>
+    </div>
+    <img class="photo" src="images/profile_photo.jpg" alt="Geonho Kim">
+  </section>
+
+  <!-- ===== News ===== -->
+  <h2>News</h2>
+  <div class="news">
+    <div class="news-item">
+      <div class="news-date">[2026.02]</div>
+      <div>
+        Our paper on dynamic scene modeling,
+        <a href="https://arxiv.org/abs/XXXX.XXXXX">MoRel</a>,
+        has been accepted to <strong>CVPR 2026</strong>.
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">[2026.01]</div>
+      <div>Joined the Spatial Intelligence Lab as an undergraduate researcher.</div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">[2025.11]</div>
+      <div>
+        Our survey on efficient Gaussian Splatting,
+        <a href="https://arxiv.org/abs/XXXX.XXXXX">SUCCESS-GS</a>,
+        has been submitted to <strong>ACM Computing Surveys</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Publications ===== -->
+  <h2>Publications</h2>
+
+  <div class="pub">
+    <div class="pub-thumb">
+      <img src="images/success_gs.jpg" alt="SUCCESS-GS">
+    </div>
+    <div>
+      <div class="pub-title">
+        <a href="https://arxiv.org/abs/XXXX.XXXXX">SUCCESS-GS: A Survey on Efficient 3D and 4D Gaussian Splatting</a>
+      </div>
+      <div class="pub-authors">
+        <span class="me">Geonho Kim</span>*, Coauthor Name*, Coauthor Name, Jihyong Oh
+      </div>
+      <div class="pub-venue">Under review at ACM Computing Surveys, 2026 &nbsp;(* Equal contribution)</div>
+      <div class="pub-links">
+        <a href="https://YOUR-PROJECT-PAGE">project page</a> /
+        <a href="https://arxiv.org/abs/XXXX.XXXXX">arXiv</a>
+      </div>
+      <div class="pub-note">
+        A taxonomy of 100+ efficient Gaussian Splatting methods, organized into
+        parameter compression and restructuring compression.
+      </div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="pub-thumb">
+      <img src="images/morel.jpg" alt="MoRel">
+    </div>
+    <div>
+      <div class="pub-title">
+        <a href="https://arxiv.org/abs/XXXX.XXXXX">MoRel: Paper Title Here</a>
+      </div>
+      <div class="pub-authors">
+        Coauthor Name, <span class="me">Geonho Kim</span>, Jihyong Oh
+      </div>
+      <div class="pub-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026</div>
+      <div class="pub-links">
+        <a href="https://YOUR-PROJECT-PAGE">project page</a> /
+        <a href="https://arxiv.org/abs/XXXX.XXXXX">arXiv</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Experience ===== -->
+  <h2>Research Experience</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-org">Spatial Intelligence Lab, Chung-Ang University</span>
+      <span class="entry-when">Jan 2026 – Present</span>
+    </div>
+    <div class="entry-role">Undergraduate Researcher &middot; Advisor: Prof. Jongmin Lee</div>
+    <ul>
+      <li>
+        Wrote a custom CUDA kernel for Mahalanobis distance-based rasterization,
+        reaching an 8% speedup over the FlashGS baseline at equal PSNR.
+      </li>
+      <li>Participated in the ICCV 2025 COGS Workshop Challenge.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-org">Creative Vision &amp; Multimedia Lab, Chung-Ang University</span>
+      <span class="entry-when">Mar 2025 – Dec 2025</span>
+    </div>
+    <div class="entry-role">Undergraduate Researcher &middot; Advisor: Prof. Jihyong Oh</div>
+    <ul>
+      <li>Co-first authored SUCCESS-GS, a survey of efficient 3D and 4D Gaussian Splatting.</li>
+      <li>Contributed to MoRel, covering the literature on dynamic scene modeling and 4D Gaussian Splatting.</li>
+    </ul>
+  </div>
+
+  <!-- ===== Education ===== -->
+  <h2>Education</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-org">Chung-Ang University</span>
+      <span class="entry-when">Mar 2023 – Feb 2029 (expected)</span>
+    </div>
+    <div class="entry-role">B.S. in Software Engineering &middot; Seoul, South Korea</div>
+    <ul>
+      <li>GPA: 4.25 / 4.5</li>
+    </ul>
+  </div>
+
+  <footer>
+    Website template adapted from <a href="https://jonbarron.info/">Jon Barron</a>.
+  </footer>
+
+</div>
+</body>
+</html>
