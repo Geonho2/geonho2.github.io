@@ -60,6 +60,7 @@
     --rule: #e4e4e4;
     --thumb-bg: #f4f4f4;
     --accent: #1772d0;
+    --badge: #b06f00;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -73,6 +74,7 @@
       --rule: #2b2b2b;
       --thumb-bg: #1e1e1e;
       --accent: #62aaf5;
+      --badge: #e0a94f;
     }
   }
 
@@ -86,6 +88,7 @@
     --rule: #2b2b2b;
     --thumb-bg: #1e1e1e;
     --accent: #62aaf5;
+    --badge: #e0a94f;
   }
 
   * { box-sizing: border-box; }
@@ -282,7 +285,7 @@
   .badge {
     font-style: normal;
     font-weight: 700;
-    color: var(--accent);
+    color: var(--badge);
   }
 
   .me { font-weight: 700; }
@@ -403,8 +406,7 @@
       <div class="news-date">[2026.09]</div>
       <div>
         Our paper on dexterous grasping,
-        <!-- TODO: arXiv ID 나오면 <a href="https://arxiv.org/abs/...">Potential-Guided Particle Steering</a> 로 교체 -->
-        <strong>Potential-Guided Particle Steering</strong>,
+        <a href="https://arxiv.org/abs/2609.00555">Potential-Guided Particle Steering</a>,
         is now available on arXiv.
       </div>
     </div>
@@ -447,10 +449,8 @@
       </div>
       <div class="pub-venue">arXiv preprint, 2026</div>
       <div class="pub-links">
-        <!-- TODO: 주소 생기면 주석 해제
-        <a href="https://YOUR-PROJECT-PAGE">project page</a> /
-        <a href="https://arxiv.org/abs/XXXX.XXXXX">arXiv</a>
-        -->
+        <a href="https://geonho2.github.io/Potential-Guided/">project page</a> /
+        <a href="https://arxiv.org/abs/2609.00555">arXiv</a>
       </div>
     </div>
   </div>
@@ -469,8 +469,7 @@
         Sangwoon Kwak*, Weeyoung Kwon*, Jun Young Jeong,
         <span class="me">Geonho Kim</span>, Won-Sik Cheong, Jihyong Oh&dagger;
       </div>
-      <div class="pub-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026
-        <span class="badge">Highlight</span></div>
+      <div class="pub-venue">CVPR 2026 <span class="badge">Highlight</span></div>
       <div class="pub-links">
         <a href="https://cmlab-korea.github.io/MoRel/">project page</a> /
         <a href="https://arxiv.org/abs/2512.09270">arXiv</a>
